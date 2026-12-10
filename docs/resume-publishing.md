@@ -42,10 +42,7 @@ the callback domain; approve only the connection you initiated. OAuth uses PKCE,
 browser-bound consent, expiring tokens, and refresh-token rotation. Token
 revocation is available through the provider's `/oauth/token` revocation support.
 
-Enable the connector for conversations in the Job Search project. Also enable
-Claude's code execution/file creation and allow its network access to
-`joeyfinkel.com` for the PDF upload. These are separate capabilities; a connector
-alone cannot read a sandbox-local PDF. See [Claude file creation and network settings](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude).
+Enable the connector for conversations in the Job Search project and enable code execution/file creation. For ChatGPT or another client whose file sandbox cannot reach `joeyfinkel.com`, use `upload_resume_chunk` to transfer both files through the authenticated MCP connection. The client must be able to read the exact local file bytes in code execution and pass their base64 representation as tool arguments; the connector cannot read sandbox paths or private file IDs. If the client cannot pass those bytes, report that limitation instead of recreating the files. HTTP PUT remains available when sandbox networking works. See [Claude file creation and network settings](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude).
 
 ## Instructions to add to Job Search
 
@@ -73,11 +70,7 @@ When I explicitly ask you to publish my master resume to joeyfinkel.com:
    employers. Each credential contains title, issuer, awardedOn (`YYYY-MM-DD`),
    and url (https), plus optional program (such as "Microsoft Applied Skills")
    and badge (https image URL).
-5. From code execution, PUT the exact PDF bytes to the returned `uploadUrl`, with
-   `Content-Type: application/pdf` and `Authorization: Bearer <uploadToken>`.
-   Then PUT the exact `.tex` bytes to the same URL with `Content-Type:
-   application/x-tex` and the same Authorization header. Keep this credential
-   out of URLs, shared files, and printed command output.
+5. Upload the exact PDF and `.tex` files using `upload_resume_chunk` through MCP. In code execution, split each file into consecutive 49152-byte chunks (the final chunk may be smaller) and standard-base64 encode each chunk separately. Send each chunk sequentially with revision, uploadToken, kind (pdf or latex), totalBytes (the complete file size), zero-based chunkIndex, and dataBase64. Wait for uploaded:true on the final chunk of BOTH files. Repeating an identical staged chunk is safe; different bytes at an existing index are rejected. If the final call reports a missing chunk, send that chunk and repeat the final call. If the file sandbox has network access, you may instead PUT each file to uploadUrl with its Content-Type (application/pdf or application/x-tex) and Authorization: Bearer <uploadToken>. Keep the credential out of URLs, shared files, and printed command output.
 6. Only after both uploads succeed, call `publish_resume` with the draft revision.
    If a newer version was published meanwhile, reread it and prepare again;
    do not silently overwrite it.
@@ -87,9 +80,7 @@ Updating or saving a file inside this project does not itself publish it.
 Do not publish job-specific drafts unless I explicitly select one as the master.
 ```
 
-An upload can use Python's `urllib.request` with the token in the Authorization
-header. Do not pass long-lived owner credentials to code execution; only the
-short-lived draft upload credential is needed there.
+An HTTP upload can use Python's `urllib.request` with the token in the Authorization header. MCP uploads need no outbound sandbox HTTP request; only the authenticated connector performs the upload. Do not pass long-lived owner credentials to code execution; only the short-lived draft upload credential is needed there. Chunking keeps each MCP request below the existing 128 KiB limit. Successful assembly removes its temporary chunks; abandoned chunks remain private under `drafts/` and can use the same lifecycle retention policy as draft metadata.
 
 ## Publication behavior
 

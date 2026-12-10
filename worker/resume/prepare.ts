@@ -38,7 +38,8 @@ export async function prepareResume(
 		expiresAt: new Date(draft.expiresAt).toISOString(),
 		uploadUrl: `${origin}/api/resume/upload/${revision}`,
 		uploadToken,
+		mcpUpload: { tool: 'upload_resume_chunk', chunkBytes: 49152 },
 		instruction:
-			'PUT the exact PDF bytes with Content-Type: application/pdf, then PUT the exact LaTeX source bytes with Content-Type: application/x-tex, both to the uploadUrl with Authorization: Bearer <uploadToken>. Then call publish_resume with this revision. Never put the token in a URL.',
+			'Use upload_resume_chunk to send each exact file through MCP as standard base64 in consecutive 49152-byte chunks (final chunk may be smaller), with revision, uploadToken, kind (pdf or latex), totalBytes and zero-based chunkIndex. Wait for uploaded:true for both files, then call publish_resume. Alternatively PUT the exact PDF and LaTeX bytes to uploadUrl with Content-Type: application/pdf or application/x-tex and Authorization: Bearer <uploadToken>. Never put the token in a URL.',
 	};
 }

@@ -193,11 +193,13 @@ it('authenticates the owner through browser-bound consent and PKCE, then serves 
 	expect(tools.result.tools.map((tool) => tool.name)).toEqual([
 		'get_published_resume',
 		'prepare_resume',
+		'upload_resume_chunk',
 		'publish_resume',
 	]);
 	const document = await PDFDocument.create();
 	document.addPage().drawText('Connector publishing integration test');
-	const pdf = new Uint8Array(await document.save());
+	const pdf = new Uint8Array(60000).fill(32);
+	pdf.set(await document.save());
 	const latex = new TextEncoder().encode(
 		'\\documentclass{article}\n\\begin{document}Connector test\\end{document}\n',
 	);
@@ -211,24 +213,26 @@ it('authenticates the owner through browser-bound consent and PKCE, then serves 
 				latexSha256: await digest(latex),
 			}),
 		);
-	const upload = await request(new URL(draft.uploadUrl).pathname, {
-		method: 'PUT',
-		headers: {
-			'Content-Type': 'application/pdf',
-			Authorization: `Bearer ${draft.uploadToken}`,
-		},
-		body: pdf,
-	});
-	expect(upload.status).toBe(200);
-	const latexUpload = await request(new URL(draft.uploadUrl).pathname, {
-		method: 'PUT',
-		headers: {
-			'Content-Type': 'application/x-tex',
-			Authorization: `Bearer ${draft.uploadToken}`,
-		},
-		body: latex,
-	});
-	expect(latexUpload.status).toBe(200);
+
+	for (const [kind, bytes] of [
+		['pdf', pdf],
+		['latex', latex],
+	] as const) {
+		for (let offset = 0; offset < bytes.length; offset += 49152) {
+			const result = await callTool(token.access_token, 'upload_resume_chunk', {
+				revision: draft.revision,
+				uploadToken: draft.uploadToken,
+				kind,
+				totalBytes: bytes.length,
+				chunkIndex: offset / 49152,
+				dataBase64: btoa(
+					String.fromCharCode(...bytes.subarray(offset, offset + 49152)),
+				),
+			});
+
+			expect(result.uploaded).toBe(offset + 49152 >= bytes.length);
+		}
+	}
 	const publication = await callTool(token.access_token, 'publish_resume', {
 		revision: draft.revision,
 	});
