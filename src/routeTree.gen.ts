@@ -17,6 +17,7 @@ import { Route as ProjectsJfdevelopsIndexRouteImport } from './routes/projects/j
 import { Route as ProjectsJfdevelopsLibraryRouteImport } from './routes/projects/jfdevelops/$library'
 import { Route as ProjectsMaterialUiHelperIndexRouteImport } from './routes/projects/material-ui-helper/index'
 import { Route as ProjectsPanedeckIndexRouteImport } from './routes/projects/panedeck/index'
+import { Route as ProjectsTypedNaturalQueryIndexRouteImport } from './routes/projects/typed-natural-query/index'
 import { Route as ProjectsJfdevelopsCategoriesCategoryRouteImport } from './routes/projects/jfdevelops/categories.$category'
 
 const IndexRoute = IndexRouteImport.update({
@@ -61,6 +62,12 @@ const ProjectsPanedeckIndexRoute = ProjectsPanedeckIndexRouteImport.update({
   path: '/panedeck/',
   getParentRoute: () => ProjectsRouteRoute,
 } as any)
+const ProjectsTypedNaturalQueryIndexRoute =
+  ProjectsTypedNaturalQueryIndexRouteImport.update({
+    id: '/typed-natural-query/',
+    path: '/typed-natural-query/',
+    getParentRoute: () => ProjectsRouteRoute,
+  } as any)
 const ProjectsJfdevelopsCategoriesCategoryRoute =
   ProjectsJfdevelopsCategoriesCategoryRouteImport.update({
     id: '/categories/$category',
@@ -77,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/projects/jfdevelops/': typeof ProjectsJfdevelopsIndexRoute
   '/projects/material-ui-helper/': typeof ProjectsMaterialUiHelperIndexRoute
   '/projects/panedeck/': typeof ProjectsPanedeckIndexRoute
+  '/projects/typed-natural-query/': typeof ProjectsTypedNaturalQueryIndexRoute
   '/projects/jfdevelops/categories/$category': typeof ProjectsJfdevelopsCategoriesCategoryRoute
 }
 export interface FileRoutesByTo {
@@ -87,6 +95,7 @@ export interface FileRoutesByTo {
   '/projects/jfdevelops': typeof ProjectsJfdevelopsIndexRoute
   '/projects/material-ui-helper': typeof ProjectsMaterialUiHelperIndexRoute
   '/projects/panedeck': typeof ProjectsPanedeckIndexRoute
+  '/projects/typed-natural-query': typeof ProjectsTypedNaturalQueryIndexRoute
   '/projects/jfdevelops/categories/$category': typeof ProjectsJfdevelopsCategoriesCategoryRoute
 }
 export interface FileRoutesById {
@@ -99,6 +108,7 @@ export interface FileRoutesById {
   '/projects/jfdevelops/': typeof ProjectsJfdevelopsIndexRoute
   '/projects/material-ui-helper/': typeof ProjectsMaterialUiHelperIndexRoute
   '/projects/panedeck/': typeof ProjectsPanedeckIndexRoute
+  '/projects/typed-natural-query/': typeof ProjectsTypedNaturalQueryIndexRoute
   '/projects/jfdevelops/categories/$category': typeof ProjectsJfdevelopsCategoriesCategoryRoute
 }
 export interface FileRouteTypes {
@@ -112,6 +122,7 @@ export interface FileRouteTypes {
     | '/projects/jfdevelops/'
     | '/projects/material-ui-helper/'
     | '/projects/panedeck/'
+    | '/projects/typed-natural-query/'
     | '/projects/jfdevelops/categories/$category'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -122,6 +133,7 @@ export interface FileRouteTypes {
     | '/projects/jfdevelops'
     | '/projects/material-ui-helper'
     | '/projects/panedeck'
+    | '/projects/typed-natural-query'
     | '/projects/jfdevelops/categories/$category'
   id:
     | '__root__'
@@ -133,6 +145,7 @@ export interface FileRouteTypes {
     | '/projects/jfdevelops/'
     | '/projects/material-ui-helper/'
     | '/projects/panedeck/'
+    | '/projects/typed-natural-query/'
     | '/projects/jfdevelops/categories/$category'
   fileRoutesById: FileRoutesById
 }
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsPanedeckIndexRouteImport
       parentRoute: typeof ProjectsRouteRoute
     }
+    '/projects/typed-natural-query/': {
+      id: '/projects/typed-natural-query/'
+      path: '/typed-natural-query'
+      fullPath: '/projects/typed-natural-query/'
+      preLoaderRoute: typeof ProjectsTypedNaturalQueryIndexRouteImport
+      parentRoute: typeof ProjectsRouteRoute
+    }
     '/projects/jfdevelops/categories/$category': {
       id: '/projects/jfdevelops/categories/$category'
       path: '/categories/$category'
@@ -233,12 +253,14 @@ interface ProjectsRouteRouteChildren {
   ProjectsJfdevelopsRouteRoute: typeof ProjectsJfdevelopsRouteRouteWithChildren
   ProjectsMaterialUiHelperIndexRoute: typeof ProjectsMaterialUiHelperIndexRoute
   ProjectsPanedeckIndexRoute: typeof ProjectsPanedeckIndexRoute
+  ProjectsTypedNaturalQueryIndexRoute: typeof ProjectsTypedNaturalQueryIndexRoute
 }
 
 const ProjectsRouteRouteChildren: ProjectsRouteRouteChildren = {
   ProjectsJfdevelopsRouteRoute: ProjectsJfdevelopsRouteRouteWithChildren,
   ProjectsMaterialUiHelperIndexRoute: ProjectsMaterialUiHelperIndexRoute,
   ProjectsPanedeckIndexRoute: ProjectsPanedeckIndexRoute,
+  ProjectsTypedNaturalQueryIndexRoute: ProjectsTypedNaturalQueryIndexRoute,
 }
 
 const ProjectsRouteRouteWithChildren = ProjectsRouteRoute._addFileChildren(

@@ -6,9 +6,28 @@ import { MaterialUiHelper } from '../material-ui-helper/-components/content';
 import { MaterialUiHelperPage } from '../material-ui-helper/-utils/page';
 import { PaneDeck } from '../panedeck/-components/content';
 import { PaneDeckPage } from '../panedeck/-utils/page';
+import { TypedNaturalQuery } from '../typed-natural-query/-components/content';
+import { TypedNaturalQueryPage } from '../typed-natural-query/-utils/page';
 import { createResourceConfig } from './layout/states/default';
 
 export const projectConfig = createResourceConfig({
+	'typed-natural-query': {
+		component: <TypedNaturalQuery />,
+		errorComponent: (
+			<TypedNaturalQueryPage.Error>
+				<RetryButton />
+			</TypedNaturalQueryPage.Error>
+		),
+		notFoundComponent: (
+			<TypedNaturalQueryPage.NotFound>
+				<Button asChild variant="outline">
+					<Link to="/projects/typed-natural-query">
+						Back to typed-natural-query
+					</Link>
+				</Button>
+			</TypedNaturalQueryPage.NotFound>
+		),
+	},
 	panedeck: {
 		component: <PaneDeck />,
 		errorComponent: (

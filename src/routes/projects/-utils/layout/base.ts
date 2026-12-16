@@ -11,7 +11,13 @@ import {
 } from '../../-components/layout';
 
 export const projectLayouts = createDefinedResourceLayout({
-	resources: ['projects', 'panedeck', 'material-ui-helper', 'jfdevelops'],
+	resources: [
+		'projects',
+		'typed-natural-query',
+		'panedeck',
+		'material-ui-helper',
+		'jfdevelops',
+	],
 	options: {
 		title: createProp.string(),
 		description: createProp.string(),

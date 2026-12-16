@@ -1,5 +1,16 @@
 export const projects = [
 	{
+		name: 'typed-natural-query',
+		slug: 'typed-natural-query',
+		to: '/projects/typed-natural-query',
+		category: 'Developer library',
+		description:
+			'Query collections with checked strings or immutable fluent pipelines, with inferred parameters and result types at every stage.',
+		tags: ['TypeScript', 'Type inference', 'Open source'],
+		action: 'Explore typed-natural-query',
+		number: '01',
+	},
+	{
 		name: 'PaneDeck',
 		slug: 'panedeck',
 		to: '/projects/panedeck',
@@ -8,7 +19,7 @@ export const projects = [
 			'Group your Windows apps into splits and tabs, then move and resize them together as one focused workspace.',
 		tags: ['Windows', 'C#', '.NET'],
 		action: 'Explore PaneDeck',
-		number: '01',
+		number: '02',
 	},
 	{
 		name: 'Material UI Helper',
@@ -19,7 +30,7 @@ export const projects = [
 			'Turn MUI Data Grid filters into LINQ queries on your .NET backend, for in-memory collections and query providers.',
 		tags: ['C#', 'LINQ', 'MUI'],
 		action: 'Explore Material UI Helper',
-		number: '02',
+		number: '03',
 	},
 	{
 		name: 'jfdevelops',
@@ -30,6 +41,6 @@ export const projects = [
 			'A collection of open-source TypeScript and React libraries for layouts, multi-step forms, typed errors, and developer tools.',
 		tags: ['React', 'TypeScript', 'Open source'],
 		action: 'Browse the libraries',
-		number: '03',
+		number: '04',
 	},
 ] as const;
