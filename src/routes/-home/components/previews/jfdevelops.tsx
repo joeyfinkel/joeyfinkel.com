@@ -16,7 +16,7 @@ export function JfdevelopsPreview() {
 	return (
 		<ul
 			aria-label="Library families"
-			className="grid grid-cols-2 gap-2 p-4 sm:grid-cols-4"
+			className="grid w-full grid-cols-2 gap-2 p-4"
 		>
 			{families.map(({ name, icon: Icon }) => (
 				<li

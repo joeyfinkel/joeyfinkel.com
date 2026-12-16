@@ -5,6 +5,7 @@ import type { projects } from '../utils/projects';
 import { JfdevelopsPreview } from './previews/jfdevelops';
 import { MaterialUiHelperPreview } from './previews/material-ui-helper';
 import { PaneDeckPreview } from './previews/panedeck';
+import { TypedNaturalQueryPreview } from './previews/typed-natural-query';
 
 export function Project({
 	project,
@@ -14,6 +15,7 @@ export function Project({
 	publishedLibraryCount: number | null;
 }) {
 	const previews = {
+		'typed-natural-query': TypedNaturalQueryPreview,
 		panedeck: PaneDeckPreview,
 		'material-ui-helper': MaterialUiHelperPreview,
 		jfdevelops: JfdevelopsPreview,
@@ -29,15 +31,15 @@ export function Project({
 		: project.action;
 
 	return (
-		<li className={cn('flex min-w-0', isLibraryProject && 'sm:col-span-2')}>
+		<li className="flex min-w-0">
 			<Link
 				to={project.to}
 				className="group flex w-full flex-col overflow-hidden rounded-xl border outline-hidden transition-colors hover:border-primary/50 hover:bg-secondary/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 			>
 				<div
 					className={cn(
-						'overflow-hidden border-b bg-secondary/40',
-						!isLibraryProject && 'aspect-[1702/1087]',
+						'aspect-[1702/1087] overflow-hidden border-b bg-secondary/40',
+						isLibraryProject && 'flex items-center justify-center',
 					)}
 				>
 					<Preview />
