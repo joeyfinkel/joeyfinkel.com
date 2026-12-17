@@ -3,6 +3,7 @@ import { TechnologyLinks } from '@/components/technology-links';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { projects } from '../../utils/projects';
 import { PersonalLinks } from './personal-links';
+import { ProjectCard } from './project-card';
 import './personal.css';
 
 export function HomePage() {
@@ -37,23 +38,9 @@ export function HomePage() {
 					aria-labelledby="personal-work-heading"
 				>
 					<h2 id="personal-work-heading">A few things I've made</h2>
-					<ul>
+					<ul className="project-cards">
 						{projects.map((project) => (
-							<li key={project.slug}>
-								<span className="personal-number" aria-hidden="true">
-									{project.number}
-								</span>
-								<div>
-									<Link
-										viewTransition
-										to={project.to}
-										className="personal-project-name"
-									>
-										{project.name} <span aria-hidden="true">↗</span>
-									</Link>
-									<p>{project.description}</p>
-								</div>
-							</li>
+							<ProjectCard key={project.slug} project={project} />
 						))}
 					</ul>
 				</section>
