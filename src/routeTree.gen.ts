@@ -11,14 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FilesRouteImport } from './routes/files'
-import { Route as ProjectsRouteRouteImport } from './routes/projects/route'
-import { Route as ProjectsJfdevelopsRouteRouteImport } from './routes/projects/jfdevelops/route'
-import { Route as ProjectsJfdevelopsIndexRouteImport } from './routes/projects/jfdevelops/index'
-import { Route as ProjectsJfdevelopsLibraryRouteImport } from './routes/projects/jfdevelops/$library'
-import { Route as ProjectsMaterialUiHelperIndexRouteImport } from './routes/projects/material-ui-helper/index'
-import { Route as ProjectsPanedeckIndexRouteImport } from './routes/projects/panedeck/index'
-import { Route as ProjectsTypedNaturalQueryIndexRouteImport } from './routes/projects/typed-natural-query/index'
-import { Route as ProjectsJfdevelopsCategoriesCategoryRouteImport } from './routes/projects/jfdevelops/categories.$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,128 +22,30 @@ const FilesRoute = FilesRouteImport.update({
   path: '/files',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsRouteRoute = ProjectsRouteRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsJfdevelopsRouteRoute = ProjectsJfdevelopsRouteRouteImport.update({
-  id: '/jfdevelops',
-  path: '/jfdevelops',
-  getParentRoute: () => ProjectsRouteRoute,
-} as any)
-const ProjectsJfdevelopsIndexRoute = ProjectsJfdevelopsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ProjectsJfdevelopsRouteRoute,
-} as any)
-const ProjectsJfdevelopsLibraryRoute =
-  ProjectsJfdevelopsLibraryRouteImport.update({
-    id: '/$library',
-    path: '/$library',
-    getParentRoute: () => ProjectsJfdevelopsRouteRoute,
-  } as any)
-const ProjectsMaterialUiHelperIndexRoute =
-  ProjectsMaterialUiHelperIndexRouteImport.update({
-    id: '/material-ui-helper/',
-    path: '/material-ui-helper/',
-    getParentRoute: () => ProjectsRouteRoute,
-  } as any)
-const ProjectsPanedeckIndexRoute = ProjectsPanedeckIndexRouteImport.update({
-  id: '/panedeck/',
-  path: '/panedeck/',
-  getParentRoute: () => ProjectsRouteRoute,
-} as any)
-const ProjectsTypedNaturalQueryIndexRoute =
-  ProjectsTypedNaturalQueryIndexRouteImport.update({
-    id: '/typed-natural-query/',
-    path: '/typed-natural-query/',
-    getParentRoute: () => ProjectsRouteRoute,
-  } as any)
-const ProjectsJfdevelopsCategoriesCategoryRoute =
-  ProjectsJfdevelopsCategoriesCategoryRouteImport.update({
-    id: '/categories/$category',
-    path: '/categories/$category',
-    getParentRoute: () => ProjectsJfdevelopsRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/projects': typeof ProjectsRouteRouteWithChildren
   '/files': typeof FilesRoute
-  '/projects/jfdevelops': typeof ProjectsJfdevelopsRouteRouteWithChildren
-  '/projects/jfdevelops/$library': typeof ProjectsJfdevelopsLibraryRoute
-  '/projects/jfdevelops/': typeof ProjectsJfdevelopsIndexRoute
-  '/projects/material-ui-helper/': typeof ProjectsMaterialUiHelperIndexRoute
-  '/projects/panedeck/': typeof ProjectsPanedeckIndexRoute
-  '/projects/typed-natural-query/': typeof ProjectsTypedNaturalQueryIndexRoute
-  '/projects/jfdevelops/categories/$category': typeof ProjectsJfdevelopsCategoriesCategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/projects': typeof ProjectsRouteRouteWithChildren
   '/files': typeof FilesRoute
-  '/projects/jfdevelops/$library': typeof ProjectsJfdevelopsLibraryRoute
-  '/projects/jfdevelops': typeof ProjectsJfdevelopsIndexRoute
-  '/projects/material-ui-helper': typeof ProjectsMaterialUiHelperIndexRoute
-  '/projects/panedeck': typeof ProjectsPanedeckIndexRoute
-  '/projects/typed-natural-query': typeof ProjectsTypedNaturalQueryIndexRoute
-  '/projects/jfdevelops/categories/$category': typeof ProjectsJfdevelopsCategoriesCategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/projects': typeof ProjectsRouteRouteWithChildren
   '/files': typeof FilesRoute
-  '/projects/jfdevelops': typeof ProjectsJfdevelopsRouteRouteWithChildren
-  '/projects/jfdevelops/$library': typeof ProjectsJfdevelopsLibraryRoute
-  '/projects/jfdevelops/': typeof ProjectsJfdevelopsIndexRoute
-  '/projects/material-ui-helper/': typeof ProjectsMaterialUiHelperIndexRoute
-  '/projects/panedeck/': typeof ProjectsPanedeckIndexRoute
-  '/projects/typed-natural-query/': typeof ProjectsTypedNaturalQueryIndexRoute
-  '/projects/jfdevelops/categories/$category': typeof ProjectsJfdevelopsCategoriesCategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/projects'
-    | '/files'
-    | '/projects/jfdevelops'
-    | '/projects/jfdevelops/$library'
-    | '/projects/jfdevelops/'
-    | '/projects/material-ui-helper/'
-    | '/projects/panedeck/'
-    | '/projects/typed-natural-query/'
-    | '/projects/jfdevelops/categories/$category'
+  fullPaths: '/' | '/files'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/projects'
-    | '/files'
-    | '/projects/jfdevelops/$library'
-    | '/projects/jfdevelops'
-    | '/projects/material-ui-helper'
-    | '/projects/panedeck'
-    | '/projects/typed-natural-query'
-    | '/projects/jfdevelops/categories/$category'
-  id:
-    | '__root__'
-    | '/'
-    | '/projects'
-    | '/files'
-    | '/projects/jfdevelops'
-    | '/projects/jfdevelops/$library'
-    | '/projects/jfdevelops/'
-    | '/projects/material-ui-helper/'
-    | '/projects/panedeck/'
-    | '/projects/typed-natural-query/'
-    | '/projects/jfdevelops/categories/$category'
+  to: '/' | '/files'
+  id: '__root__' | '/' | '/files'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ProjectsRouteRoute: typeof ProjectsRouteRouteWithChildren
   FilesRoute: typeof FilesRoute
 }
 
@@ -171,105 +65,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FilesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/jfdevelops': {
-      id: '/projects/jfdevelops'
-      path: '/jfdevelops'
-      fullPath: '/projects/jfdevelops'
-      preLoaderRoute: typeof ProjectsJfdevelopsRouteRouteImport
-      parentRoute: typeof ProjectsRouteRoute
-    }
-    '/projects/jfdevelops/': {
-      id: '/projects/jfdevelops/'
-      path: '/'
-      fullPath: '/projects/jfdevelops/'
-      preLoaderRoute: typeof ProjectsJfdevelopsIndexRouteImport
-      parentRoute: typeof ProjectsJfdevelopsRouteRoute
-    }
-    '/projects/jfdevelops/$library': {
-      id: '/projects/jfdevelops/$library'
-      path: '/$library'
-      fullPath: '/projects/jfdevelops/$library'
-      preLoaderRoute: typeof ProjectsJfdevelopsLibraryRouteImport
-      parentRoute: typeof ProjectsJfdevelopsRouteRoute
-    }
-    '/projects/material-ui-helper/': {
-      id: '/projects/material-ui-helper/'
-      path: '/material-ui-helper'
-      fullPath: '/projects/material-ui-helper/'
-      preLoaderRoute: typeof ProjectsMaterialUiHelperIndexRouteImport
-      parentRoute: typeof ProjectsRouteRoute
-    }
-    '/projects/panedeck/': {
-      id: '/projects/panedeck/'
-      path: '/panedeck'
-      fullPath: '/projects/panedeck/'
-      preLoaderRoute: typeof ProjectsPanedeckIndexRouteImport
-      parentRoute: typeof ProjectsRouteRoute
-    }
-    '/projects/typed-natural-query/': {
-      id: '/projects/typed-natural-query/'
-      path: '/typed-natural-query'
-      fullPath: '/projects/typed-natural-query/'
-      preLoaderRoute: typeof ProjectsTypedNaturalQueryIndexRouteImport
-      parentRoute: typeof ProjectsRouteRoute
-    }
-    '/projects/jfdevelops/categories/$category': {
-      id: '/projects/jfdevelops/categories/$category'
-      path: '/categories/$category'
-      fullPath: '/projects/jfdevelops/categories/$category'
-      preLoaderRoute: typeof ProjectsJfdevelopsCategoriesCategoryRouteImport
-      parentRoute: typeof ProjectsJfdevelopsRouteRoute
-    }
   }
 }
-
-interface ProjectsJfdevelopsRouteRouteChildren {
-  ProjectsJfdevelopsLibraryRoute: typeof ProjectsJfdevelopsLibraryRoute
-  ProjectsJfdevelopsIndexRoute: typeof ProjectsJfdevelopsIndexRoute
-  ProjectsJfdevelopsCategoriesCategoryRoute: typeof ProjectsJfdevelopsCategoriesCategoryRoute
-}
-
-const ProjectsJfdevelopsRouteRouteChildren: ProjectsJfdevelopsRouteRouteChildren =
-  {
-    ProjectsJfdevelopsLibraryRoute: ProjectsJfdevelopsLibraryRoute,
-    ProjectsJfdevelopsIndexRoute: ProjectsJfdevelopsIndexRoute,
-    ProjectsJfdevelopsCategoriesCategoryRoute:
-      ProjectsJfdevelopsCategoriesCategoryRoute,
-  }
-
-const ProjectsJfdevelopsRouteRouteWithChildren =
-  ProjectsJfdevelopsRouteRoute._addFileChildren(
-    ProjectsJfdevelopsRouteRouteChildren,
-  )
-
-interface ProjectsRouteRouteChildren {
-  ProjectsJfdevelopsRouteRoute: typeof ProjectsJfdevelopsRouteRouteWithChildren
-  ProjectsMaterialUiHelperIndexRoute: typeof ProjectsMaterialUiHelperIndexRoute
-  ProjectsPanedeckIndexRoute: typeof ProjectsPanedeckIndexRoute
-  ProjectsTypedNaturalQueryIndexRoute: typeof ProjectsTypedNaturalQueryIndexRoute
-}
-
-const ProjectsRouteRouteChildren: ProjectsRouteRouteChildren = {
-  ProjectsJfdevelopsRouteRoute: ProjectsJfdevelopsRouteRouteWithChildren,
-  ProjectsMaterialUiHelperIndexRoute: ProjectsMaterialUiHelperIndexRoute,
-  ProjectsPanedeckIndexRoute: ProjectsPanedeckIndexRoute,
-  ProjectsTypedNaturalQueryIndexRoute: ProjectsTypedNaturalQueryIndexRoute,
-}
-
-const ProjectsRouteRouteWithChildren = ProjectsRouteRoute._addFileChildren(
-  ProjectsRouteRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ProjectsRouteRoute: ProjectsRouteRouteWithChildren,
   FilesRoute: FilesRoute,
 }
 export const routeTree = rootRouteImport
